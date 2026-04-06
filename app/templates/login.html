@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Log in</h2>
+  <form method="POST">
+    <!-- CSRF token — Flask-WTF protection against cross-site request forgery -->
+    {{ form.hidden_tag() }}
+
+    <label>Username</label>
+    {{ form.username() }}
+    {% for error in form.username.errors %}
+      <p style="color:red;font-size:0.85em">{{ error | e }}</p>
+    {% endfor %}
+
+    <label>Password</label>
+    {{ form.password() }}
+    {% for error in form.password.errors %}
+      <p style="color:red;font-size:0.85em">{{ error | e }}</p>
+    {% endfor %}
+
+    {{ form.submit() }}
+  </form>
+  <p>No account? <a href="{{ url_for('main.register') }}">Register</a></p>
+{% endblock %}

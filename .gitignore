@@ -1,0 +1,29 @@
+# Virtual environment — never commit this
+venv/
+
+# SQLite database — contains user data
+*.db
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables — never commit secrets
+.env
+.env.*
+
+# SonarQube scanner cache
+.sonar/
+.scannerwork/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Pytest cache
+.pytest_cache/
+.coverage
+htmlcov/

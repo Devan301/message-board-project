@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+  <a href="{{ url_for('main.index') }}">&larr; Back</a>
+
+  <div class="post-card" style="margin-top:20px">
+    <div class="meta">
+      {{ post.author.username | e }} &bull;
+      {{ post.created_at.strftime('%d %b %Y %H:%M') }}
+    </div>
+    <!-- | e on all user content — no raw HTML ever rendered (OWASP A03 XSS) -->
+    <p>{{ post.content | e }}</p>
+  </div>
+
+  <h3>Comments</h3>
+  {% if post.comments %}
+    {% for comment in post.comments %}
+      <div class="post-card">
+        <div class="meta">
+          {{ comment.author.username | e }} &bull;
+          {{ comment.created_at.strftime('%d %b %Y %H:%M') }}
+        </div>
+        <p>{{ comment.content | e }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No comments yet.</p>
+  {% endif %}
+
+  <h3>Add a comment</h3>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    {{ form.content(rows=3, placeholder='Your comment (max 300 characters)') }}
+    {{ form.submit() }}
+  </form>
+{% endblock %}
